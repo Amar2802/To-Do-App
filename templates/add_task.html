@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Add Task - TaskFlow{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="mb-3">
+            <a href="{{ url_for('index') }}" class="text-decoration-none text-muted small">
+                <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h1 class="h5 fw-bold mb-0">Add New Task</h1>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('add_task') }}">
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-medium">
+                            Task Title <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="title" name="title"
+                               maxlength="150" required
+                               value="{{ form_data.get('title', '') }}"
+                               placeholder="e.g., Prepare internship presentation">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-medium">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"
+                                  placeholder="Optional details about this task...">{{ form_data.get('description', '') }}</textarea>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-sm-6">
+                            <label for="due_date" class="form-label fw-medium">Due Date</label>
+                            <input type="date" class="form-control" id="due_date" name="due_date"
+                                   value="{{ form_data.get('due_date', '') }}">
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label for="priority" class="form-label fw-medium">Priority</label>
+                            {% set selected_priority = form_data.get('priority', 'Medium') %}
+                            <select class="form-select" id="priority" name="priority">
+                                <option value="Low" {% if selected_priority == 'Low' %}selected{% endif %}>Low</option>
+                                <option value="Medium" {% if selected_priority == 'Medium' %}selected{% endif %}>Medium</option>
+                                <option value="High" {% if selected_priority == 'High' %}selected{% endif %}>High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-plus-lg me-1"></i>Save Task
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

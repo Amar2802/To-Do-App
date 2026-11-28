@@ -1,0 +1,116 @@
+:root {
+    --app-bg: #f8fafc;
+    --sidebar-width: 250px;
+}
+
+body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--app-bg);
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.app-wrapper {
+    min-height: 100vh;
+}
+
+/* Desktop Sidebar */
+.sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+}
+
+.sidebar .nav-link {
+    color: #475569;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.75rem;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.sidebar .nav-link.active {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+/* Main Content */
+.main-content {
+    min-width: 0;
+}
+
+.max-width-container {
+    max-width: 1140px;
+}
+
+/* Stat Cards */
+.stat-card {
+    border-radius: 0.75rem;
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+/* Priority Badges */
+.priority-badge {
+    font-weight: 600;
+    padding: 0.35em 0.65em;
+    border-radius: 999px;
+}
+
+.priority-low {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.priority-medium {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.priority-high {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Completed Task Visual Distinction */
+.task-completed {
+    background-color: #f8fafc;
+}
+
+.task-completed .task-title {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+.task-completed td {
+    opacity: 0.8;
+}
+
+/* Table Polish */
+.table > thead > tr > th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    font-weight: 600;
+}
